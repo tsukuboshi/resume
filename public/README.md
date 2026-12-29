@@ -64,7 +64,7 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 
 ### AWS
 
-`IAM` `VPC` `ELB(ALB・NLB)` `EC2` `EFS` `RDS(MySQL・Aurora)` `ElastiCache(Redis)` `S3` `CloudFront` `Route 53` `ACM` `WAF` `ECS(Fargate)` `App Runner` `ECR` `API Gateway` `Lambda(Node.js・Python)` `DynamoDB` `Step Functions` `CodeCommit` `CodeBuild` `CodeDeploy` `CodePipeline` `SQS` `SNS` `Data Firehose` `EventBridge` `CloudWatch (Alarm・Logs)` `Security Hub` `GuardDuty` `Control Tower` `Organizations` `Identity Center` `Service Catalog` `DevOps Guru` `Bedrock` `Kendra`
+`IAM` `VPC` `ELB(ALB・NLB)` `EC2` `EFS` `RDS(MySQL・Aurora)` `ElastiCache(Redis)` `S3` `CloudFront` `Route 53` `ACM` `WAF` `ECS(Fargate)` `App Runner` `ECR` `API Gateway` `Lambda(Node.js・Python)` `DynamoDB` `Step Functions` `CodeCommit` `CodeBuild` `CodeDeploy` `CodePipeline` `SQS` `SNS` `Data Firehose` `EventBridge` `CloudWatch (Alarm・Logs)` `Security Hub` `GuardDuty` `Control Tower` `Organizations` `Identity Center` `Service Catalog` `DevOps Guru` `Bedrock` `Kendra` `OpenSearch Serverless` `Secrets Manager` `IAM Access Analyzer` `IPAM` `RAM`
 
 ### Google Cloud
 
@@ -80,11 +80,15 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 
 ### Programming Language / Framework
 
-`Python` `TypeScript` `Node.js` `Fastify` `Prisma`
+`Python` `TypeScript` `Node.js` `Fastify` `Prisma` `FastAPI`
 
 ### SaaS
 
-`GitHub` `GitHub Actions`
+`GitHub` `GitHub Actions` `Microsoft Entra ID` `Microsoft Teams` `Langfuse` `Vercel` `Backlog`
+
+### AI コーディング
+
+`Claude Code`
 
 ## 保有称号
 
@@ -106,6 +110,87 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 |基本情報 技術者試験|2019/11/20|
 
 ## 経歴
+
+### クラスメソッド株式会社(正社員：2025/11 - 現在)
+
+#### AI駆動開発ハーネス整備支援 (2026/5 - 2026/9)
+
+**概要**：PHP/WordPress製の商材サイト群をNext.jsへ移行する内製チームに対し、Claude Codeを中核とした開発ハーネスの整備を伴走支援
+
+**役割**：プロジェクトリード(2名チーム)/AI駆動開発コンサルタント
+
+**業務内容**
+
+1. 約26万行の既存コードを調査した上で、年内に数十サイトを移行する当初要望は現実的でないと率直に伝え、1サイトを題材に開発ハーネスを整える伴走支援として提案書を作成し受注
+2. 非エンジニア中心のチームでも同じ品質基準で開発できるよう、CLAUDE.md/rules/Skills/hooks/GitHub Actions/pre-commit/Dev Containerを備えたClaude Code開発スターターを提供し、朝会でスキルの使い分けやモデルの使い分けによるトークン節約策を解説
+3. 既存システムの要件調査で工数消費が想定を上回ったため早期に顧客へ警告し、継続案の提示と月別の予定・実績管理への作り直しにより、追加工数の合意を得てプロジェクトを継続
+4. サプライチェーン攻撃や誤操作を防ぐため、GitHub Rulesetsによるブランチ保護、ActionsのSHA固定、Dependabot、pre-commit(gitleaks)の設定をレビューしレクチャーすると共に、Vercelの運用設計をAWSの類似機能に置き換えて技術レビュー
+
+**使用技術**
+
+- AIコーディング：`Claude Code`
+- SaaS：`GitHub` `GitHub Actions` `Vercel` `Backlog`
+
+#### AI駆動開発技術支援・Webアプリ開発環境構築支援 (2026/3 - 2026/8)
+
+**概要**：iPaaSからPythonのスクラッチWebアプリへ移行して内製化を進める顧客に対し、Claude Codeを安全に使うための開発基盤と、ECS上のコンテナアプリのCI/CDをモブプログラミング形式で支援
+
+**役割**：AI駆動開発エンジニア/インフラエンジニア(2名チーム)
+
+**業務内容**
+
+1. 精度向上より安全に使える枠組みを優先したい顧客の要望に対し、予算別の3プランを設計してAI駆動開発技術支援の提案書を単独で作成し受注
+2. 機密ファイルの読み取りや`terraform apply`を禁止する権限設定、rules、Skills、hooks、セキュリティガイドを備えたClaude Code開発基盤を顧客リポジトリに導入し、Windowsネイティブでは隔離環境が使えない制約を調査してWSL2とDev Containerの構成を提案
+3. 手動デプロイによるミスを防ぐため、GitHub ActionsのOIDC連携、Terraformのplan/apply、Dockerビルドからecspressoによるデプロイまでを、インフラとアプリの順序を守る再利用可能ワークフローとして実装し、モブプログラミングの講師として顧客にレクチャー
+4. 顧客からのセキュリティ指摘を受け、OIDC信頼ポリシーをブランチ・イベント単位に制限し、`iam:PassRole`に渡し先サービスの条件を追加して最小権限化
+
+**使用技術**
+
+- AWS サービス：`IAM` `ECR` `ECS(Fargate)`
+- IaC：`Terraform`
+- AIコーディング：`Claude Code`
+- SaaS：`GitHub` `GitHub Actions` `Backlog`
+
+#### 社内文書横断検索 生成AIエージェント開発 (2026/1 - 現在)
+
+**概要**：SharePoint Online/Box/Veeva Vaultに分散した社内文書を横断検索し回答を生成する、生成AIエージェントアプリのバックエンド/インフラを設計・開発
+
+**役割**：プロジェクトマネージャー(3名チーム)/バックエンドエンジニア/インフラエンジニア
+
+**業務内容**
+
+1. 3名チームのPMとして見積からキックオフ、週次の顧客定例、工数管理までを主導し、AIエージェント統合前の公開は旧アプリより精度が低いと誤解される懸念から本番公開を1か月延期する判断を行い、新旧並行稼働を経て本番公開を完遂
+2. PoCで検証されたエージェント機能を本番に載せるため、質問分析と聞き返し、ツール選択、検索クエリ生成と結果評価の反復、回答生成から成るエージェント実行エンジンをフレームワークに依存せずBedrockのConverse APIで実装し、LLM呼び出し回数の上限制御を設けた上で、計画検索/用語集/Excel構造化データ検索/長文精読の各ツールを統合
+3. 検索精度を柔軟に調整するためKnowledge BasesのRetrieve APIからOpenSearch Serverlessへの直接クエリに切り替え、FastAPIでRouter/Service/Repositoryのレイヤー構成とストリーミング応答、DynamoDBの会話履歴、Entra IDの認可コードフローとS3上のCSVによる部署・ユーザー単位の認可を実装
+4. 長期的な保守性を確保するため、ruffにセキュリティ・型注釈のルールを段階的に導入して`Any`型を禁止し、重要度で区分したSmall/Mediumテスト(約400件)をCIに組み込むと共に、トレースID付きのJSON構造化ログとLangfuseによりLLM呼び出しを追跡可能に
+5. 運用負荷とコストを抑えるため、Terraform/GitHub Actions/ecspressoで3環境のCI/CDを構築し、順序を保証するデプロイ用ワークフロー、業務時間帯のみのECS起動、セッションのDynamoDB外部化によるスケールアウトを整備した上で、顧客へのデプロイレクチャーと開発ガイドにより内製化を支援
+
+**使用技術**
+
+- AWS サービス：`ELB(ALB)` `ECS(Fargate)` `ECR` `DynamoDB` `OpenSearch Serverless` `Bedrock` `S3` `Secrets Manager` `CloudWatch (Alarm・Logs)`
+- 言語・フレームワーク：`Python` `FastAPI`
+- IaC：`Terraform`
+- AIコーディング：`Claude Code`
+- SaaS：`GitHub` `GitHub Actions` `Microsoft Entra ID` `Langfuse`
+
+#### AWS Organizations利用支援 (2025/11 - 2026/1)
+
+**概要**：AWS Organizationsの導入を進める顧客に対し、組織外アカウントを含むセキュリティ検出結果の集約・通知と、IPアドレス管理の一元化を設計・構築
+
+**役割**：インフラエンジニア
+
+**業務内容**
+
+1. 組織に未加入の既存アカウントが残る過渡期でも検出結果を一元管理するため、Security Hubの組織統合と招待方式が併用できることを公式ドキュメントと実機検証で確認し、顧客との合同作業で集約を実現
+2. 運用負荷を増やさないため、Lambdaを使わずEventBridgeのAPI DestinationからMicrosoft Teamsへ通知する構成を設計し、Security Hub/GuardDuty/IAM Access Analyzerの検出結果をTerraformで通知基盤として実装
+3. VPCのアドレス重複を防ぐため、IPAMでリージョン・環境別の3階層プールを設計し、RAMによる組織全体への共有までをTerraformで構築
+4. 限られた残工数で完了させるため、通知先のアカウント別振り分けやIPAM監視を範囲外とする判断を顧客と合意し、CloudShellでのデプロイ手順を整備して顧客と合同でデプロイ
+
+**使用技術**
+
+- AWS サービス：`Organizations` `Control Tower` `Security Hub` `GuardDuty` `IAM Access Analyzer` `EventBridge` `IPAM` `RAM` `S3`
+- IaC：`Terraform`
+- SaaS：`GitHub` `Microsoft Teams`
 
 ### 株式会社ゼスト(業務委託：2025/3 -2025/6、正社員：2025/7 - 2025/8)
 
@@ -166,7 +251,6 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 2. 運用負荷削減のためApp Runner/DynamoDB/Bedrock/Kendra/S3/Secrets Managerを用いたサーバレスアーキテクチャを設計・構築
 3. 要件に応じた構成パターンの提供を実現するためCDKのコンストラクト分割を実装すると共に、デプロイ作業を効率化するためCDKメタデータ削除及びパラメータ最適化がされたCloudFormationを生成する標準化されたデプロイ手法を確立
 4. 障害発生時の迅速な対応のためCloudWatch Alarmにて5xxエラー時及びメトリクスフィルターを用いたエラーログ出力時のアラートを定義し、SNS/ChatbotでSlackに通知される仕組みを実装
-
 
 **使用技術**
 
@@ -406,9 +490,9 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 - [AWSエンジニアに捧ぐLangChainの歩き方 - Speaker Deck](https://speakerdeck.com/player/8c6afd2c50c34c189d72892eebf4c2ae)
 - [AWSエンジニアに捧ぐLangChainの歩き方 - YouTube](https://www.youtube.com/embed/AJKS7i67Sxg?si=sFiaMmE_17lAaWO8)
 
-#### [Toranomon Tech Hub #2](https://toranomon-tech-hub.connpass.com/event/337629/)：世界の中心でApp Runnerを叫ぶ  〜Aurora DSQLを添えて〜
+#### [Toranomon Tech Hub #2](https://toranomon-tech-hub.connpass.com/event/337629/)：世界の中心でApp Runnerを叫ぶ 〜Aurora DSQLを添えて〜
 
-- [世界の中心でApp Runnerを叫ぶ  〜Aurora DSQLを添えて〜 - Speaker Deck](https://speakerdeck.com/player/46b7da3d0de64407bdaf9f1226040a21)
+- [世界の中心でApp Runnerを叫ぶ 〜Aurora DSQLを添えて〜 - Speaker Deck](https://speakerdeck.com/player/46b7da3d0de64407bdaf9f1226040a21)
 
 #### [JAWS FESTA 2024 in 広島](https://jawsfesta2024.jaws-ug.jp/)：Amplify Gen 2ではじめる 生成AIアプリ開発入門
 
