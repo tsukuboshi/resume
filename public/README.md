@@ -80,11 +80,11 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 
 ### Programming Language / Framework
 
-`Python` `TypeScript` `Node.js` `Fastify` `Prisma` `FastAPI`
+`Python` `TypeScript` `Node.js` `Fastify` `Prisma` `FastAPI` `Next.js`
 
 ### SaaS
 
-`GitHub` `GitHub Actions` `Microsoft Entra ID` `Microsoft Teams` `Langfuse` `Vercel` `Backlog`
+`GitHub` `GitHub Actions` `Microsoft Entra ID` `Microsoft Teams` `Langfuse` `Backlog`
 
 ### AI コーディング
 
@@ -129,8 +129,9 @@ DevelopersIO、Zennなどで100本以上の技術記事を執筆すると共に�
 
 **使用技術**
 
+- 言語・フレームワーク：`TypeScript` `Next.js`
 - AIコーディング：`Claude Code`
-- SaaS：`GitHub` `GitHub Actions` `Vercel` `Backlog`
+- SaaS：`GitHub` `GitHub Actions` `Backlog`
 
 #### AI駆動開発技術支援・Webアプリ開発環境構築支援 (2026/3 - 2026/8)
 
